@@ -36,7 +36,7 @@ docker run -p 8000:8000 containerize-backend
 
 ### docker-compose (풀스택)
 
-[containerize-tool](https://github.com/your-org/containerize-tool) 레포에서:
+[containerize-tool](https://github.com/gpjeong/containerize-tool) 레포에서:
 
 ```bash
 cd ../containerize-tool
@@ -87,5 +87,5 @@ src/main/resources/
 
 ## 관련 레포
 
-- [containerize-frontend](https://github.com/your-org/containerize-frontend) - React 프론트엔드
-- [containerize-tool](https://github.com/your-org/containerize-tool) - 프로젝트 허브 + docker-compose + 문서
+- [containerize-frontend](https://github.com/gpjeong/containerize-frontend) - React 프론트엔드
+- [containerize-tool](https://github.com/gpjeong/containerize-tool) - 프로젝트 허브 + docker-compose + 문서
