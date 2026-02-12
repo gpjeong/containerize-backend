@@ -23,6 +23,10 @@ RUN gradle bootJar --no-daemon
 # ============================================
 FROM eclipse-temurin:17-jre-jammy
 
+# Install gosu for privilege dropping
+RUN apt-get update && apt-get install -y --no-install-recommends gosu \
+    && rm -rf /var/lib/apt/lists/*
+
 # Create non-root user
 RUN groupadd -r appgroup && useradd -r -g appgroup appuser
 
@@ -34,8 +38,9 @@ COPY --from=builder /app/build/libs/*.jar app.jar
 # Create upload directory
 RUN mkdir -p /app/uploads && chown -R appuser:appgroup /app
 
-# Switch to non-root user
-USER appuser
+# Copy entrypoint script
+COPY entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
 
 # Expose port
 EXPOSE 8000
@@ -44,5 +49,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
 
-# Run application
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Run as root initially, entrypoint drops to appuser
+ENTRYPOINT ["/app/entrypoint.sh"]
